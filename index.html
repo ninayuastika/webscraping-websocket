@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Scraping Realtime</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 50px;
+            background: #f4f4f4;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        ul {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        li {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🔥 Data Web Scraping Realtime</h1>
+<ul id="data">
+    <li>Menunggu data...</li>
+</ul>
+
+<script>
+let ws = new WebSocket("ws://localhost:9000");
+
+ws.onmessage = function(event) {
+    let data = JSON.parse(event.data);
+    let list = document.getElementById("data");
+
+    list.innerHTML = "";
+
+    data.forEach(item => {
+        let li = document.createElement("li");
+        li.textContent = item;
+        list.appendChild(li);
+    });
+};
+</script>
+
+</body>
+</html>
